@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Composant Card de Pricing</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .pricing-card {
+            width: 350px;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .pricing-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .card-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .card-price {
+            font-size: 36px;
+            font-weight: 800;
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .card-price .currency {
+            font-size: 18px;
+            vertical-align: top;
+        }
+
+        .card-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .card-features li {
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+            color: #666;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .card-features li:last-child {
+            border-bottom: none;
+        }
+
+        .card-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .card-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .card-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .card-button:active {
+            transform: translateY(0);
+        }
+
+        /* Styles pour les exemples multiples */
+        .examples-container {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .premium {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+        }
+
+        .premium::before {
+            background: linear-gradient(90deg, #ff6b6b, #ee5a24);
+        }
+
+        .premium .card-price {
+            color: #ff6b6b;
+        }
+
+        .premium .card-features li::before {
+            color: #ff6b6b;
+        }
+
+        .premium .card-button {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+        }
+
+        .premium .card-button:hover {
+            box-shadow: 0 10px 20px rgba(255, 107, 107, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="examples-container">
+        <!-- Exemple 1: Forfait de base -->
+        <div class="pricing-card">
+            <h2 class="card-title">Forfait de base</h2>
+            <div class="card-price">
+                <span class="currency">$</span>9,99<span class="currency">/mois</span>
+            </div>
+            <ul class="card-features">
+                <li>1 Go de stockage</li>
+                <li>Assistance de base</li>
+                <li>Toutes les fonctionnalités principales</li>
+            </ul>
+            <button class="card-button" onclick="handleSubscription('basic')">Démarrer l'essai</button>
+        </div>
+
+        <!-- Exemple 2: Forfait premium -->
+        <div class="pricing-card premium">
+            <h2 class="card-title">Forfait Premium</h2>
+            <div class="card-price">
+                <span class="currency">$</span>19,99<span class="currency">/mois</span>
+            </div>
+            <ul class="card-features">
+                <li>10 Go de stockage</li>
+                <li>Assistance prioritaire</li>
+                <li>Fonctionnalités avancées</li>
+                <li>Support 24/7</li>
+            </ul>
+            <button class="card-button" onclick="handleSubscription('premium')">Choisir Premium</button>
+        </div>
+    </div>
+
+    <script>
+        // Fonction pour gérer les abonnements
+        function handleSubscription(plan) {
+            alert(`Vous avez choisi le forfait ${plan.toUpperCase()}!`);
+            console.log(`Abonnement sélectionné: ${plan}`);
+            
+            // Ici vous pouvez ajouter la logique pour rediriger vers une page de paiement
+            // ou envoyer les données à votre backend
+        }
+
+        // Fonction pour créer dynamiquement des cartes
+        function createPricingCard(title, price, features, buttonText, className = '') {
+            const card = document.createElement('div');
+            card.className = `pricing-card ${className}`;
+            
+            const featuresList = features.map(feature => `<li>${feature}</li>`).join('');
+            
+            card.innerHTML = `
+                <h2 class="card-title">${title}</h2>
+                <div class="card-price">
+                    <span class="currency">$</span>${price}<span class="currency">/mois</span>
+                </div>
+                <ul class="card-features">
+                    ${featuresList}
+                </ul>
+                <button class="card-button" onclick="handleSubscription('${title.toLowerCase()}')">${buttonText}</button>
+            `;
+            
+            return card;
+        }
+
+        // Exemple d'utilisation de la fonction createPricingCard
+        // Vous pouvez ajouter de nouvelles cartes dynamiquement
+        /*
+        const newCard = createPricingCard(
+            'Forfait Entreprise',
+            '49,99',
+            ['Stockage illimité', 'Support dédié', 'API avancée', 'Intégrations'],
+            'Contacter les ventes',
+            'premium'
+        );
+        document.querySelector('.examples-container').appendChild(newCard);
+        */
+    </script>
+</body>
+</html>
+
+ 
